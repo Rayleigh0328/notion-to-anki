@@ -1,0 +1,8 @@
+{
+  "name": "notion-to-anki",
+  "version": "0.1.0",
+  "description": "Turn a Notion page into Anki cloze and image occlusion cards, and keep them in step when the page changes.",
+  "license": "MIT",
+  "keywords": ["anki", "notion", "flashcards", "spaced-repetition", "cloze"],
+  "skills": ["./skills/notion-to-anki"]
+}

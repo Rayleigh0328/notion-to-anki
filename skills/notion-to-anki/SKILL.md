@@ -22,7 +22,7 @@ The goal is **zero manual work** for the user beyond approving drafts: Claude de
 
 - **Breadcrumb**: the ancestor titles, then the page title, then the heading the content sits under. Written one level per line, each in brackets: `[AWS]<br>[S3]<br>[S3 Table]<br>[Storage type]`.
 - **Deck**: the top level of the breadcrumb only (`AWS`); the page title when the page has no parent. A `deck:<name>` the user gives wins.
-- **Tag**: one nested tag down to the page, headings left out: `notion::AWS::S3::S3_Table`. Replace spaces with `_`, and drop characters other than letters, digits, `_`, `-`.
+- **Tag**: one nested tag down to the page, headings left out: `notion::AWS::S3::S3_Table`. Replace spaces with `_`, drop characters other than letters, digits, `_`, `-`, then collapse repeated `_` into one and trim it from the ends (`Karpathy · karpathy-guidelines` → `Karpathy_karpathy-guidelines`).
 - **Source**: the page URL. Every note has it.
 
 ## 3. Find what exists already

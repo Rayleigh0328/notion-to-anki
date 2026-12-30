@@ -37,7 +37,7 @@ No Notion token is needed: the skill reads pages through the connector.
 ## Install
 
 ```bash
-claude plugin marketplace add <github-user>/notion-to-anki
+claude plugin marketplace add Rayleigh0328/notion-to-anki
 ```
 
 ```bash

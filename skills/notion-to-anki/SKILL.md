@@ -27,13 +27,14 @@ The goal is **zero manual work** for the user beyond approving drafts: Claude de
 
 ## 3. Find what exists already
 
-Search Anki for notes made from this page before drafting:
+Search Anki for notes made from this page before drafting, and merge the results by note ID:
 
 - `"note:Notion Cloze" "Source:*<page-id>*"`
 - `"note:Image Occlusion" "Back Extra:*<page-id>*"`
+- `tag:notion::id::<page-id>`, then the page's path tag (`tag:notion::AWS::S3::S3_Table`). Those found here that are not Notion Cloze or Image Occlusion are **matched notes**: notes written in a deck's own style (step 4), with no Source or Origin field.
 
-None found → **first run**: draft everything (step 4).
-Some found → **update run**: read them (notesInfo) and compare each note's **Origin** (the hidden source excerpt, see below) with the current page. Several notes can share one Origin, so judge each note by the **fact it tests**:
+None found → **first run**: draft everything (step 5).
+Some found → **update run**: read them (notesInfo). For matched notes, follow the update section of [matching.md](matching.md). For the others, compare each note's **Origin** (the hidden source excerpt, see below) with the current page. Several notes can share one Origin, so judge each note by the **fact it tests**:
 
 | On the page now | Proposal |
 |---|---|
@@ -41,11 +42,19 @@ Some found → **update run**: read them (notesInfo) and compare each note's **O
 | Origin changed, the note's fact still stated the same | refresh Origin only; the cards stay as they are |
 | Origin changed, the note's fact stated differently | **edit**: rewrite the note in place (keeps review history) |
 | the note's fact no longer stated | **suspend** its cards (never delete) |
-| page content no note covers | **new** notes, drafted as in step 4 |
+| page content no note covers | **new** notes, drafted as in step 5 |
 
 When editing a note, keep each existing deletion's number (`c1`, `c2`, …) on the same fact or cell, and give added parts the next free numbers: a number is a card, so renumbering moves review history onto the wrong card.
 
-## 4. Draft the notes
+## 4. Pick the style
+
+The style decides the note type and the look of text cards; images always follow step 5.
+
+- **Update run**: keep the style of the page's existing notes, for new notes too. Matched notes → [matching.md](matching.md). No question.
+- **First run into a missing deck, or a deck holding only this skill's notes** (`"deck:<deck>" -"deck:<deck>::*" -tag:notion::*` finds nothing): the **skill template** (step 5). No question.
+- **First run into a deck with other notes**: infer the deck's style from its 20 newest notes, as [matching.md](matching.md) says, and describe it in 2–3 lines. Then ask the user to choose **Skill template** (recommended: Notion Cloze, breadcrumb in its own field, a hint on every blank, a Notion link) or **Match the deck**. Ask on every such run; the choice is not stored. With **Match the deck**, draft and write as [matching.md](matching.md) says.
+
+## 5. Draft the notes
 
 Every text card is a **cloze**: one note per fact, a cloze deletion for each sub-part, so one note yields several cards. Aim for the facts worth remembering; leave out examples, asides and anything another note already tests. Before showing drafts, state the rough count ("~18 notes, ~40 cards").
 
@@ -79,15 +88,15 @@ Only images that are the thing to learn (diagrams, labelled charts). Skip decora
    - Back Extra: `<a href="<page URL>">Open in Notion ↗</a>` (this note type has no Source field).
    - Comments: the Origin: the image source URL and its caption, verbatim. Not shown on the card.
 
-## 5. Review with the user
+## 6. Review with the user
 
 Show the drafts as a numbered list, grouped by heading: the cloze text with hints, tables in short form, images as their header plus the list of labels to be masked. For an update run, show only edits (old → new), suspensions and new notes, plus the unchanged count.
 
 The user approves, drops or rewords by number. Apply their changes and show the changed items again; nothing is written to Anki until the user approves the whole list.
 
-## 6. Write to Anki
+## 7. Write to Anki
 
-1. If "Notion Cloze" is missing, create it exactly as in [note-type.md](note-type.md).
+1. If the run uses "Notion Cloze" and it is missing, create it exactly as in [note-type.md](note-type.md).
 2. Create the deck if missing.
 3. Add the notes (addNotes, at most 100 per call), each with the tag. Report any skipped as duplicates.
 4. Update run: rewrite edited notes in place (updateNoteFields, all changed fields including Origin), and suspend the cards of removed ones.

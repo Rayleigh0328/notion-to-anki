@@ -60,6 +60,17 @@ was made from; it is never shown, and is how a later run spots what changed.
 Restyle the note type in Anki as you like; the skill leaves an existing one
 alone.
 
+## Matching an existing deck
+
+When the target deck already holds cards you made yourself, the skill
+describes their style (note type, where the breadcrumb sits, blank size,
+hints) and asks whether to use its own template or match the deck.
+Matched cards copy the look of the deck's 20 newest notes, are always cloze,
+end with an "Open in Notion ↗" link, and carry a `notion::id::<page-id>` tag
+so a later run can still update them after the page is renamed. They have
+no *Origin* field, so a later run compares each card's fact with the page
+and leaves it alone when unsure.
+
 ## Limits
 
 - Links point to the page, not to the exact paragraph: the Notion connector
